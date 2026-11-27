@@ -1,0 +1,14 @@
+services:
+  pixel-heist:
+    build: .
+    image: pixel-heist:latest
+    container_name: pixel-heist
+    restart: unless-stopped
+    # Aucun port publié sur l'hôte : Nginx Proxy Manager joint le conteneur
+    # par son nom (pixel-heist:80) via le réseau Docker partagé « proxy ».
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
